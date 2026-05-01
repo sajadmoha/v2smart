@@ -1,0 +1,434 @@
+@import "tailwindcss";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@custom-variant dark (&:is(.dark *));
+
+@layer base {
+  :root {
+    --color-apple-blue: #007AFF;
+  }
+}
+
+:root {
+  font-family: 'IBM Plex Sans Arabic', 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+  font-display: swap;
+
+  /* --- Semantic Colors (Light Mode Default) --- */
+  --bg-primary: #f8fafc;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+
+  /* Card Styles (Light) */
+  --card-bg: rgba(255, 255, 255, 0.85);
+  --card-border: rgba(226, 232, 240, 0.9);
+  --card-shadow: 0 4px 15px -3px rgba(0, 0, 0, 0.05), 0 1px 3px -1px rgba(0, 0, 0, 0.05);
+
+  /* Glass Effect (Light) */
+  --glass-bg: rgba(255, 255, 255, 0.6);
+  --glass-border: rgba(241, 245, 249, 0.8);
+}
+
+:root.dark {
+  /* --- Semantic Colors (Dark Mode) - Aurora Obsidian --- */
+  --bg-primary: #020617;
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+
+  /* Card Styles (Dark) - Sharper, cleaner */
+  --card-bg: rgba(15, 23, 42, 0.65);
+  --card-border: rgba(148, 163, 184, 0.12);
+  --card-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5), 0 8px 10px -6px rgba(0, 0, 0, 0.5);
+
+  /* Glass Effect (Dark) */
+  --glass-bg: rgba(2, 6, 23, 0.5);
+  --glass-border: rgba(56, 189, 248, 0.15);
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  background-color: transparent !important;
+  color: var(--text-primary);
+  transition: background-color 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow-x: hidden;
+  font-family: 'IBM Plex Sans Arabic', 'IBM Plex Sans', sans-serif;
+  direction: ltr;
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+p {
+  font-weight: 400;
+}
+
+
+/* Removed body background overrides to rely on BackgroundParticles component */
+
+/* Light mode specific smart overrides (so we don't need to change any React files) */
+html:not(.dark) .text-white {
+  color: #111827 !important;
+}
+
+html:not(.dark) .text-gray-100 {
+  color: #1f2937 !important;
+}
+
+html:not(.dark) .text-gray-200 {
+  color: #374151 !important;
+}
+
+html:not(.dark) .text-gray-300 {
+  color: #4b5563 !important;
+}
+
+html:not(.dark) .text-gray-400 {
+  color: #6b7280 !important;
+}
+
+html:not(.dark) .bg-white\/5 {
+  background-color: rgba(0, 0, 0, 0.03) !important;
+}
+
+html:not(.dark) .bg-white\/10 {
+  background-color: rgba(0, 0, 0, 0.06) !important;
+}
+
+html:not(.dark) .bg-white\/20 {
+  background-color: rgba(0, 0, 0, 0.1) !important;
+}
+
+html:not(.dark) .border-white\/5 {
+  border-color: rgba(0, 0, 0, 0.05) !important;
+}
+
+html:not(.dark) .border-white\/10 {
+  border-color: rgba(0, 0, 0, 0.15) !important;
+}
+
+html:not(.dark) .border-white\/20 {
+  border-color: rgba(0, 0, 0, 0.25) !important;
+}
+
+html:not(.dark) .bg-slate-900\/95 {
+  background-color: rgba(255, 255, 255, 0.95) !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Remove white glow in light mode */
+html:not(.dark) .text-glow {
+  text-shadow: none !important;
+}
+
+/* Light mode overrides for component-level hardcoded styles (e.g., Farms.jsx, Alarms.jsx) */
+html:not(.dark) .glass-house-card {
+  background: rgba(255, 255, 255, 0.4) !important;
+  border-color: rgba(0, 0, 0, 0.1) !important;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05) !important;
+}
+
+html:not(.dark) .glass-house-card:hover {
+  background: rgba(255, 255, 255, 0.6) !important;
+  border-color: rgba(59, 130, 246, 0.3) !important;
+}
+
+html:not(.dark) .glass-sensor-item {
+  background: rgba(255, 255, 255, 0.5) !important;
+  border-color: rgba(0, 0, 0, 0.08) !important;
+  color: #1f2937 !important;
+}
+
+html:not(.dark) .house-name,
+html:not(.dark) .sensor-value {
+  color: #111827 !important;
+}
+
+html:not(.dark) .sensor-label,
+html:not(.dark) .temp-label {
+  color: #4b5563 !important;
+}
+
+html:not(.dark) .temp-display {
+  background: rgba(255, 255, 255, 0.5) !important;
+  border-color: rgba(0, 0, 0, 0.1) !important;
+}
+
+html:not(.dark) .glass-stat-card {
+  background: rgba(255, 255, 255, 0.5) !important;
+  border-color: rgba(0, 0, 0, 0.1) !important;
+  color: #111827 !important;
+}
+
+html:not(.dark) .glass-table-container {
+  background: rgba(255, 255, 255, 0.5) !important;
+  border-color: rgba(0, 0, 0, 0.1) !important;
+}
+
+html:not(.dark) .glass {
+  background: rgba(255, 255, 255, 0.4) !important;
+  border-color: rgba(0, 0, 0, 0.1) !important;
+}
+
+html:not(.dark) th,
+html:not(.dark) td {
+  border-color: rgba(0, 0, 0, 0.05) !important;
+}
+
+/* Subtle ambient background for Dark Mode - Professional & Calm */
+.dark body::before {
+  display: none;
+}
+
+@keyframes bg-drift {
+  from {
+    transform: scale(1) translate(0, 0);
+  }
+
+  to {
+    transform: scale(1.1) translate(30px, 20px);
+  }
+}
+
+/* --- COMPONENT CLASSES --- */
+
+@layer utilities {
+  .glass {
+    background: var(--glass-bg) !important;
+    backdrop-filter: blur(25px) saturate(200%) !important;
+    -webkit-backdrop-filter: blur(25px) saturate(200%) !important;
+    border: 1px solid var(--glass-border) !important;
+    box-shadow: var(--card-shadow);
+  }
+
+  .apple-card {
+    background: var(--card-bg) !important;
+    border: 1px solid var(--card-border) !important;
+    box-shadow: var(--card-shadow) !important;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 16px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    color: var(--text-primary);
+    position: relative;
+    overflow: hidden;
+  }
+}
+
+.apple-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 20px 30px -10px rgba(0, 0, 0, 0.4) !important;
+  border-color: rgba(56, 189, 248, 0.4) !important;
+}
+
+.dark .apple-card {
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3) !important;
+}
+
+/* Realistic LED Status Glow */
+@keyframes led-glow {
+
+  0%,
+  100% {
+    opacity: 0.6;
+    box-shadow: 0 0 0px currentColor;
+  }
+
+  50% {
+    opacity: 1;
+    box-shadow: 0 0 5px currentColor;
+  }
+}
+
+@keyframes status-thump {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 currentColor;
+  }
+
+  15% {
+    transform: scale(1.1);
+    box-shadow: 0 0 10px 1px currentColor;
+  }
+
+  30% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 currentColor;
+  }
+}
+
+.led-status {
+  animation: led-glow 6s infinite ease-in-out;
+}
+
+.alert-pulse {
+  animation: pulse-red 2.5s infinite cubic-bezier(0.4, 0, 0.6, 1);
+}
+
+.status-critical {
+  animation: status-thump 2s infinite ease-in-out;
+}
+
+/* Loading/Shimmer Effect */
+.shimmer {
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.05), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* Numbers Glow */
+.text-glow {
+  text-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
+}
+
+.dark .text-glow {
+  text-shadow: 0 0 15px rgba(56, 189, 248, 0.6);
+}
+
+/* Page transitions */
+@keyframes apple-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-apple {
+  animation: apple-reveal 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0) translateX(0);
+  }
+
+  50% {
+    transform: translateY(-50px) translateX(30px);
+  }
+}
+
+@keyframes float-soft {
+
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes pulse {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.6;
+  }
+}
+
+.animate-float {
+  animation: float 20s infinite ease-in-out;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(128, 128, 128, 0.2);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(128, 128, 128, 0.4);
+}
+
+/* --- Black Mode Overrides --- */
+:root.dark.theme-black {
+  --bg-primary: #000000;
+  --card-bg: #000000;
+  --card-border: rgba(16, 185, 129, 0.15);
+  --card-shadow: 0 10px 40px -5px rgba(0, 0, 0, 1), 0 0 15px rgba(16, 185, 129, 0.05);
+  --glass-bg: #000000;
+  --glass-border: rgba(16, 185, 129, 0.2);
+}
+
+/* Pitch Black Backgrounds */
+html.theme-black .dark\:bg-\[\#020617\] { background-color: #000000 !important; }
+html.theme-black .dark\:bg-\[\#020617\]\/70 { background-color: rgba(0, 0, 0, 0.9) !important; backdrop-filter: blur(24px) !important; border-bottom-color: rgba(16, 185, 129, 0.2) !important; }
+html.theme-black .dark\:bg-\[\#0f172a\] { background-color: #000000 !important; border-color: rgba(16, 185, 129, 0.2) !important; }
+html.theme-black .dark\:bg-slate-900 { background-color: #000000 !important; }
+html.theme-black .dark\:bg-slate-950 { background-color: #000000 !important; }
+html.theme-black .dark\:bg-slate-800 { background-color: #020202 !important; }
+html.theme-black .dark\:bg-slate-900\/20 { background-color: rgba(0, 0, 0, 0.6) !important; }
+html.theme-black .dark\:bg-slate-900\/40 { background-color: rgba(0, 0, 0, 0.8) !important; }
+html.theme-black .dark\:bg-slate-900\/95 { background-color: #000000 !important; }
+
+/* Override Blues to Orange/Vibrant */
+html.theme-black .text-blue-400, html.theme-black .dark\:text-blue-400 { color: #fb923c !important; } /* orange-400 */
+html.theme-black .text-blue-500, html.theme-black .dark\:text-blue-500 { color: #f97316 !important; } /* orange-500 */
+html.theme-black .text-blue-600, html.theme-black .dark\:text-blue-600 { color: #ea580c !important; } /* orange-600 */
+
+html.theme-black .text-emerald-500, html.theme-black .dark\:text-emerald-500 { color: #f97316 !important; } /* Make setpoint orange */
+
+html.theme-black .bg-blue-500, html.theme-black .dark\:bg-blue-500 { background-color: #f97316 !important; } /* orange-500 */
+html.theme-black .bg-blue-600, html.theme-black .dark\:bg-blue-600 { background-color: #ea580c !important; } /* orange-600 */
+
+html.theme-black .bg-blue-500\/10, html.theme-black .dark\:bg-blue-500\/10 { background-color: rgba(249, 115, 22, 0.1) !important; }
+html.theme-black .bg-blue-500\/20, html.theme-black .dark\:bg-blue-500\/20 { background-color: rgba(249, 115, 22, 0.2) !important; }
+html.theme-black .bg-blue-500\/30, html.theme-black .dark\:bg-blue-500\/30 { background-color: rgba(249, 115, 22, 0.3) !important; }
+
+html.theme-black .border-blue-500, html.theme-black .dark\:border-blue-500 { border-color: #f97316 !important; }
+html.theme-black .border-blue-500\/10, html.theme-black .dark\:border-blue-500\/10 { border-color: rgba(249, 115, 22, 0.2) !important; }
+html.theme-black .border-blue-500\/30, html.theme-black .dark\:border-blue-500\/30 { border-color: rgba(249, 115, 22, 0.4) !important; }
+
+/* Gradients Overrides for Icons/Buttons in Black Mode */
+html.theme-black .from-blue-600 { --tw-gradient-from: #ea580c var(--tw-gradient-from-position) !important; }
+html.theme-black .to-indigo-500 { --tw-gradient-to: #c2410c var(--tw-gradient-to-position) !important; }
+
+/* Custom Overrides for Farms.jsx Gradients */
+html.theme-black .temp-main {
+    background: linear-gradient(135deg, #fdba74 0%, #ea580c 100%) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+}
+html.theme-black .temp-display {
+    background: linear-gradient(135deg, rgba(249, 115, 22, 0.15) 0%, rgba(249, 115, 22, 0.05) 100%) !important;
+    border-color: rgba(249, 115, 22, 0.2) !important;
+}

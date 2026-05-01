@@ -1,0 +1,393 @@
+@import "tailwindcss";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-apple-blue: #007AFF;
+  }
+}
+
+:root {
+  font-family: 'IBM Plex Sans Arabic', 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+  font-display: swap;
+
+  /* --- Semantic Colors (Light Mode Default) --- */
+  --bg-primary: #F5F5F7;
+  --text-primary: #1D1D1F;
+  --text-secondary: #86868B;
+
+  /* Card Styles (Light) */
+  --card-bg: rgba(255, 255, 255, 0.75);
+  --card-border: rgba(255, 255, 255, 0.4);
+  --card-shadow: 0 8px 32px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
+
+  /* Glass Effect (Light) */
+  --glass-bg: rgba(255, 255, 255, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.6);
+}
+
+:root.dark {
+  /* --- Semantic Colors (Dark Mode) --- */
+  --bg-primary: #050505;
+  --text-primary: #FFFFFF;
+  --text-secondary: #999999;
+
+  /* Card Styles (Dark) */
+  --card-bg: rgba(18, 18, 18, 0.5);
+  --card-border: rgba(255, 255, 255, 0.08);
+  --card-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+
+  /* Glass Effect (Dark) */
+  --glass-bg: rgba(10, 10, 10, 0.4);
+  --glass-border: rgba(255, 255, 255, 0.1);
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  transition: background-color 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow-x: hidden;
+  font-family: 'IBM Plex Sans Arabic', 'IBM Plex Sans', sans-serif;
+  direction: ltr;
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+p {
+  font-weight: 400;
+}
+
+
+/* Clean dark gradient background - calm professional colors */
+.dark body {
+  background: linear-gradient(135deg, #1a2332 0%, #1e2a3a 50%, #243447 100%);
+}
+
+/* Light mode purely white background so the header blends appropriately */
+html:not(.dark) body {
+  background: #ffffff !important;
+}
+
+html:not(.dark) body::before,
+html:not(.dark) body::after,
+html:not(.dark) .fixed.bg-gradient-to-br {
+  display: none !important;
+}
+
+html:not(.dark) .fixed.bg-white {
+  background: #ffffff !important;
+  display: block !important;
+}
+
+/* Light mode specific smart overrides (so we don't need to change any React files) */
+html:not(.dark) .text-white {
+  color: #111827 !important;
+}
+
+html:not(.dark) .text-gray-100 {
+  color: #1f2937 !important;
+}
+
+html:not(.dark) .text-gray-200 {
+  color: #374151 !important;
+}
+
+html:not(.dark) .text-gray-300 {
+  color: #4b5563 !important;
+}
+
+html:not(.dark) .text-gray-400 {
+  color: #6b7280 !important;
+}
+
+html:not(.dark) .bg-white\/5 {
+  background-color: rgba(0, 0, 0, 0.03) !important;
+}
+
+html:not(.dark) .bg-white\/10 {
+  background-color: rgba(0, 0, 0, 0.06) !important;
+}
+
+html:not(.dark) .bg-white\/20 {
+  background-color: rgba(0, 0, 0, 0.1) !important;
+}
+
+html:not(.dark) .border-white\/5 {
+  border-color: rgba(0, 0, 0, 0.05) !important;
+}
+
+html:not(.dark) .border-white\/10 {
+  border-color: rgba(0, 0, 0, 0.15) !important;
+}
+
+html:not(.dark) .border-white\/20 {
+  border-color: rgba(0, 0, 0, 0.25) !important;
+}
+
+html:not(.dark) .bg-slate-900\/95 {
+  background-color: rgba(255, 255, 255, 0.95) !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Remove white glow in light mode */
+html:not(.dark) .text-glow {
+  text-shadow: none !important;
+}
+
+/* Light mode overrides for component-level hardcoded styles (e.g., Farms.jsx, Alarms.jsx) */
+html:not(.dark) .glass-house-card {
+  background: rgba(255, 255, 255, 0.4) !important;
+  border-color: rgba(0, 0, 0, 0.1) !important;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05) !important;
+}
+
+html:not(.dark) .glass-house-card:hover {
+  background: rgba(255, 255, 255, 0.6) !important;
+  border-color: rgba(59, 130, 246, 0.3) !important;
+}
+
+html:not(.dark) .glass-sensor-item {
+  background: rgba(255, 255, 255, 0.5) !important;
+  border-color: rgba(0, 0, 0, 0.08) !important;
+  color: #1f2937 !important;
+}
+
+html:not(.dark) .house-name,
+html:not(.dark) .sensor-value {
+  color: #111827 !important;
+}
+
+html:not(.dark) .sensor-label,
+html:not(.dark) .temp-label {
+  color: #4b5563 !important;
+}
+
+html:not(.dark) .temp-display {
+  background: rgba(255, 255, 255, 0.5) !important;
+  border-color: rgba(0, 0, 0, 0.1) !important;
+}
+
+html:not(.dark) .glass-stat-card {
+  background: rgba(255, 255, 255, 0.5) !important;
+  border-color: rgba(0, 0, 0, 0.1) !important;
+  color: #111827 !important;
+}
+
+html:not(.dark) .glass-table-container {
+  background: rgba(255, 255, 255, 0.5) !important;
+  border-color: rgba(0, 0, 0, 0.1) !important;
+}
+
+html:not(.dark) .glass {
+  background: rgba(255, 255, 255, 0.4) !important;
+  border-color: rgba(0, 0, 0, 0.1) !important;
+}
+
+html:not(.dark) th,
+html:not(.dark) td {
+  border-color: rgba(0, 0, 0, 0.05) !important;
+}
+
+/* Subtle ambient background for Dark Mode - Professional & Calm */
+.dark body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background:
+    radial-gradient(circle at 20% 30%, rgba(30, 60, 100, 0.3) 0%, transparent 50%),
+    radial-gradient(circle at 80% 70%, rgba(20, 50, 80, 0.25) 0%, transparent 50%);
+  z-index: -1;
+  pointer-events: none;
+  animation: bg-drift 40s ease-in-out infinite alternate;
+  filter: blur(80px);
+  opacity: 0.5;
+}
+
+@keyframes bg-drift {
+  from {
+    transform: scale(1) translate(0, 0);
+  }
+
+  to {
+    transform: scale(1.1) translate(30px, 20px);
+  }
+}
+
+/* --- COMPONENT CLASSES --- */
+
+@layer utilities {
+  .glass {
+    background: var(--glass-bg) !important;
+    backdrop-filter: blur(25px) saturate(200%) !important;
+    -webkit-backdrop-filter: blur(25px) saturate(200%) !important;
+    border: 1px solid var(--glass-border) !important;
+    box-shadow: var(--card-shadow);
+  }
+
+  .apple-card {
+    background: var(--card-bg) !important;
+    border: 1px solid var(--card-border) !important;
+    box-shadow: var(--card-shadow) !important;
+    backdrop-filter: blur(30px);
+    border-radius: 28px;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    color: var(--text-primary);
+    position: relative;
+    overflow: hidden;
+  }
+}
+
+.apple-card:hover {
+  transform: translateY(-6px) scale(1.01);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.15) !important;
+  border-color: rgba(255, 255, 255, 0.2) !important;
+}
+
+/* Realistic LED Status Glow */
+@keyframes led-glow {
+  0% {
+    filter: brightness(1) drop-shadow(0 0 2px currentColor);
+  }
+
+  50% {
+    filter: brightness(1.5) drop-shadow(0 0 10px currentColor);
+  }
+
+  100% {
+    filter: brightness(1) drop-shadow(0 0 2px currentColor);
+  }
+}
+
+@keyframes status-thump {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 currentColor;
+  }
+
+  15% {
+    transform: scale(1.1);
+    box-shadow: 0 0 20px 2px currentColor;
+  }
+
+  30% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 currentColor;
+  }
+}
+
+.led-status {
+  animation: led-glow 2s infinite ease-in-out;
+}
+
+.alert-pulse {
+  animation: pulse-red 2.5s infinite cubic-bezier(0.4, 0, 0.6, 1);
+}
+
+.status-critical {
+  animation: status-thump 2s infinite ease-in-out;
+}
+
+/* Loading/Shimmer Effect */
+.shimmer {
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.05), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* Numbers Glow */
+.text-glow {
+  text-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
+}
+
+.dark .text-glow {
+  text-shadow: 0 0 30px rgba(0, 122, 255, 0.3);
+}
+
+/* Page transitions */
+@keyframes apple-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-apple {
+  animation: apple-reveal 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0) translateX(0);
+  }
+
+  50% {
+    transform: translateY(-50px) translateX(30px);
+  }
+}
+
+@keyframes pulse {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.6;
+  }
+}
+
+.animate-float {
+  animation: float 20s infinite ease-in-out;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(128, 128, 128, 0.2);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(128, 128, 128, 0.4);
+}

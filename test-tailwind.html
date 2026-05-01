@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <style>
+    .test { color: red; }
+    html:not(.dark) .test { color: blue !important; }
+  </style>
+</head>
+<body>
+  <div class="test">Should be red if dark, blue if light</div>
+  <button onclick="document.documentElement.classList.toggle('dark')">Toggle</button>
+</body>
+</html>

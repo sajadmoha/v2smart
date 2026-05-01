@@ -1,0 +1,290 @@
+[
+    {
+        "id": "0",
+        "name": "Test Farm (بيانات وهمية)",
+        "ipAddress": "127.0.0.1",
+        "username": "test",
+        "password": "test",
+        "apiBasePath": "/test",
+        "type": "standard"
+    },
+    {
+        "id": "ajdad5",
+        "name": "مزرعة الأجداد 5 (Online)",
+        "ipAddress": "https://farm5ajdad.bigfarmlink.com",
+        "username": "admin",
+        "password": "",
+        "apiBasePath": "/WA/1",
+        "type": "standard"
+    },
+    {
+        "id": "1",
+        "name": "مزرعة 1",
+        "ipAddress": "192.168.24.17",
+        "username": "admin",
+        "password": "",
+        "apiBasePath": "/WA/1",
+        "type": "standard"
+    },
+    {
+        "id": "2",
+        "name": "مزرعة 2",
+        "ipAddress": "192.168.24.37",
+        "username": "admin",
+        "password": "1234",
+        "apiBasePath": "/WA/1",
+        "type": "standard"
+    },
+    {
+        "id": "3",
+        "name": "مزرعة 3",
+        "ipAddress": "https://etihadbroilerl1f3.bigfarmlink.com",
+        "username": "admin",
+        "password": "132103",
+        "apiBasePath": "/WA/1",
+        "type": "standard"
+    },
+    {
+        "id": "4",
+        "name": "مزرعة 4",
+        "ipAddress": "192.168.24.77",
+        "username": "admin",
+        "password": "",
+        "apiBasePath": "/WA/1",
+        "type": "standard"
+    },
+    {
+        "id": "5",
+        "name": "مزرعة 5",
+        "ipAddress": "192.168.24.97",
+        "username": "admin",
+        "password": "",
+        "apiBasePath": "/WA/1",
+        "type": "standard"
+    },
+    {
+        "id": "6",
+        "name": "مزرعة 6",
+        "ipAddress": "192.168.24.117",
+        "username": "admin",
+        "password": "",
+        "apiBasePath": "/WA/1",
+        "type": "standard"
+    },
+    {
+        "id": "7",
+        "name": "مزرعة 7",
+        "ipAddress": "192.168.24.137",
+        "username": "admin",
+        "password": "",
+        "apiBasePath": "/WA/1",
+        "type": "standard"
+    },
+    {
+        "id": "8",
+        "name": "مزرعة 8",
+        "ipAddress": "192.168.24.157",
+        "username": "admin",
+        "password": "",
+        "apiBasePath": "/WA/1",
+        "type": "standard"
+    },
+    {
+        "id": "9",
+        "name": "مزرعة 9",
+        "ipAddress": "192.168.24.177",
+        "username": "admin",
+        "password": "9999",
+        "apiBasePath": "/WA/1",
+        "type": "standard"
+    },
+    {
+        "id": "10",
+        "name": "مزرعة 10",
+        "ipAddress": "192.168.24.197",
+        "username": "admin",
+        "password": "",
+        "apiBasePath": "/WA/1",
+        "type": "standard"
+    },
+    {
+        "id": "11",
+        "name": "مزرعة 11",
+        "ipAddress": "192.168.24.217",
+        "username": "admin",
+        "password": "",
+        "apiBasePath": "/WA/1",
+        "type": "standard"
+    },
+    {
+        "id": "12",
+        "name": "مزرعة 12",
+        "ipAddress": "192.168.24.237",
+        "username": "admin",
+        "password": "",
+        "apiBasePath": "/WA/1",
+        "type": "standard"
+    },
+    {
+        "id": "13",
+        "name": "مزرعة 13",
+        "ipAddress": "192.168.25.17",
+        "username": "admin",
+        "password": "",
+        "apiBasePath": "/WA/1",
+        "type": "standard"
+    },
+    {
+        "id": "14",
+        "name": "مزرعة 14",
+        "ipAddress": "192.168.25.37",
+        "username": "admin",
+        "password": "",
+        "apiBasePath": "/WA/1",
+        "type": "standard"
+    },
+    {
+        "id": "15",
+        "name": "مزرعة 15",
+        "ipAddress": "192.168.25.57",
+        "username": "admin",
+        "password": "",
+        "apiBasePath": "/WA/1",
+        "type": "standard"
+    },
+    {
+        "id": "16",
+        "name": "مزرعة 16",
+        "ipAddress": "192.168.25.77",
+        "username": "admin",
+        "password": "",
+        "apiBasePath": "/WA/1",
+        "type": "standard"
+    },
+    {
+        "id": "17",
+        "name": "مزرعة 17",
+        "ipAddress": "192.168.25.97",
+        "username": "admin",
+        "password": "",
+        "apiBasePath": "/WA/1",
+        "type": "standard"
+    },
+    {
+        "id": "18",
+        "name": "مزرعة 18",
+        "ipAddress": "192.168.25.117",
+        "username": "admin",
+        "password": "",
+        "apiBasePath": "/WA/1",
+        "type": "standard"
+    },
+    {
+        "id": "19",
+        "name": "مزرعة 19",
+        "ipAddress": "192.168.25.137",
+        "username": "admin",
+        "password": "",
+        "apiBasePath": "/WA/1",
+        "type": "standard"
+    },
+    {
+        "id": "20",
+        "name": "مزرعة 20",
+        "ipAddress": "192.168.25.157",
+        "username": "admin",
+        "password": "",
+        "apiBasePath": "/WA/1",
+        "type": "standard"
+    },
+    {
+        "id": "21",
+        "name": "مزرعة 21",
+        "ipAddress": "192.168.25.177",
+        "username": "admin",
+        "password": "",
+        "apiBasePath": "/WA/1",
+        "type": "standard"
+    },
+    {
+        "id": "22",
+        "name": "مزرعة 22",
+        "ipAddress": "192.168.25.197",
+        "username": "admin",
+        "password": "",
+        "apiBasePath": "/WA/1",
+        "type": "standard"
+    },
+    {
+        "id": "23",
+        "name": "مزرعة 23",
+        "ipAddress": "192.168.25.217",
+        "username": "admin",
+        "password": "",
+        "apiBasePath": "/WA/1",
+        "type": "standard"
+    },
+    {
+        "id": "31",
+        "name": "مزرعة 31",
+        "ipAddress": "192.168.26.137",
+        "username": "admin",
+        "password": "",
+        "apiBasePath": "/WA/1",
+        "type": "standard"
+    },
+    {
+        "id": "32",
+        "name": "مزرعة 32",
+        "ipAddress": "192.168.26.157",
+        "username": "admin",
+        "password": "",
+        "apiBasePath": "/WA/1",
+        "type": "standard"
+    },
+    {
+        "id": "33",
+        "name": "مزرعة 33",
+        "ipAddress": "192.168.26.177",
+        "username": "admin",
+        "password": "",
+        "apiBasePath": "/WA/1",
+        "type": "standard"
+    },
+    {
+        "id": "34",
+        "name": "مزرعة 34",
+        "ipAddress": "192.168.26.197",
+        "username": "admin",
+        "password": "",
+        "apiBasePath": "/WA/1",
+        "type": "standard"
+    },
+    {
+        "id": "35",
+        "name": "مزرعة 35",
+        "ipAddress": "192.168.26.217",
+        "username": "admin",
+        "password": "3535",
+        "apiBasePath": "/WA/1",
+        "type": "standard"
+    },
+    {
+        "id": "36",
+        "name": "مزرعة 36",
+        "ipAddress": "192.168.26.237",
+        "username": "admin",
+        "password": "",
+        "apiBasePath": "/WA/1",
+        "type": "standard"
+    },
+    {
+        "id": "41",
+        "name": "مزرعة 41",
+        "ipAddress": "https://bf41.bigfarmlink.com",
+        "username": "admin",
+        "password": "",
+        "apiBasePath": "/WA/1",
+        "type": "standard"
+    }
+]
